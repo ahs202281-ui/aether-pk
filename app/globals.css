@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #050507;
+  --bg-surface: #0d0f14;
+  --text-primary: #f5f7ff;
+  --text-muted: #9aa3b2;
+  --accent-electric: #3b82f6;
+  --accent-violet: #8b5cf6;
+  --accent-cyan: #22d3ee;
+}
+
+html,
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+.glass-panel {
+  background: rgba(13, 15, 20, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero-fallback-bg {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.22), transparent 45%),
+    radial-gradient(circle at 80% 30%, rgba(139, 92, 246, 0.22), transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(34, 211, 238, 0.14), transparent 50%),
+    #050507;
+}
