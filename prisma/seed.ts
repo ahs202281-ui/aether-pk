@@ -3,6 +3,17 @@ import crypto from "crypto";
 
 const prisma = new PrismaClient();
 
+const CATEGORY_IMAGES: Record<string, string> = {
+  electronics:
+    "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80",
+  "audio-wearables":
+    "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80",
+  "home-lighting":
+    "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=80",
+  accessories:
+    "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80",
+};
+
 function hashPassword(password: string) {
   const salt = crypto.randomBytes(16).toString("hex");
   const hash = crypto.scryptSync(password, salt, 64).toString("hex");
@@ -44,17 +55,21 @@ async function main() {
   for (let i = 1; i <= 25; i++) {
     const catSlug = categories[i % categories.length].slug;
     const categoryId = categoryMap.get(catSlug)!;
+    const imageUrl =
+      CATEGORY_IMAGES[catSlug] ??
+      "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=900&q=80";
     const slug = `aether-item-${i}`;
     const sku = `AETH-SKU-${String(i).padStart(3, "0")}`;
     const pricePkr = 2499 + i * 750;
 
     await prisma.product.upsert({
       where: { slug },
-      update: {},
+      update: { imageUrl },
       create: {
         title: `Aether Studio Product ${i}`,
         slug,
         description: `Single-vendor catalog item #${i} built for PKR storefront, COD, and inventory tracking.`,
+        imageUrl,
         sku,
         pricePkr,
         comparePkr: Math.round(pricePkr * 1.2),
