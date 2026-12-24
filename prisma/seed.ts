@@ -64,7 +64,7 @@ async function main() {
 
     await prisma.product.upsert({
       where: { slug },
-      update: { imageUrl },
+      update: {},
       create: {
         title: `Aether Studio Product ${i}`,
         slug,

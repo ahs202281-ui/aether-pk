@@ -79,7 +79,7 @@ model Product {
   wishlist    WishlistItem[]
   createdAt   DateTime         @default(now())
   updatedAt   DateTime         @updatedAt
-  imageUrl String
+  imageUrl String?
 }
 
 model ProductVariant {
